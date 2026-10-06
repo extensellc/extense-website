@@ -136,6 +136,17 @@ const columns: FooterColumn[] = [
       ))}
     </div>
 
+    <div class="footer__cert">
+      <img
+        class="footer__cert-badge"
+        src="/images/certifications/sba-wosb-certified.png"
+        alt="U.S. Small Business Administration — WOSB Certified"
+        width="319"
+        height="400"
+        loading="lazy"
+      />
+    </div>
+
     <div class="footer__utility">
       <p class="footer__copyright">© {year} Extense LLC. All rights reserved.</p>
     </div>
@@ -250,6 +261,19 @@ const columns: FooterColumn[] = [
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
+  }
+
+  /* SBA WOSB certification mark — small, centered, unaltered (no recolor/crop
+     per SBA usage rules), sitting just above the copyright row. */
+  .footer__cert {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .footer__cert-badge {
+    height: 64px;
+    width: auto;
   }
 
   /* Utility row — centered single-line copyright on its own hairline row. */

@@ -340,6 +340,28 @@ const pscCodes: PscCode[] = [
           <hr class="co-rule" />
         </div>
       </div>
+
+      <div class="co-record-cert">
+        <p class="co-record-block__eyebrow">Certifications</p>
+        <hr class="co-rule" />
+        <div class="co-cert">
+          <img
+            class="co-cert__badge"
+            src="/images/certifications/sba-wosb-certified.png"
+            alt="U.S. Small Business Administration — WOSB Certified"
+            width="319"
+            height="400"
+            loading="lazy"
+          />
+          <div class="co-cert__text">
+            <p class="co-cert__title">Women-Owned Small Business (WOSB)</p>
+            <p class="co-cert__body">
+              Certified by the U.S. Small Business Administration. Extense is eligible to compete for set-aside contracts under the SBA's Women-Owned Small Business Federal Contract Program.
+            </p>
+          </div>
+        </div>
+        <hr class="co-rule" />
+      </div>
     </div>
   </section>
 
@@ -787,6 +809,49 @@ const pscCodes: PscCode[] = [
     line-height: 1.4;
     color: var(--color-text-primary);
     margin: 0;
+  }
+
+  /* Certifications — full-width block under the three-column record grid.
+     The SBA mark is shown unaltered (no recolor/crop), per SBA usage rules. */
+  .co-record-cert {
+    margin-top: var(--space-12);
+  }
+
+  .co-cert {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6) 0;
+  }
+
+  .co-cert__badge {
+    height: 104px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .co-cert__title {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .co-cert__body {
+    font-family: var(--font-body);
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  @media (max-width: 480px) {
+    .co-cert {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
 </style>

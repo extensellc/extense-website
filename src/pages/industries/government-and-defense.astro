@@ -18,7 +18,8 @@
     6. The S1000D Lifecycle [OLD] · 5-step 01-05 strip — DEFENSE (banded)
     7. The Agency Publishing Lifecycle [DRAFT-approved] · 5-step 01-05 strip — CIVILIAN
     8. Explore Related Industries · 2-card cross-link (banded)
-    9. CTA — Free S1000D Readiness Assessment [OLD]
+    9. SBA WOSB certification strip (badge + approved copy)
+   10. CTA — Free S1000D Readiness Assessment [OLD]
 
   Page-local CSS prefix: gd-. Hero SVG inline, scroll-revealed via
   IntersectionObserver (.drawn), with reduced-motion fallback.
@@ -496,6 +497,29 @@ const related: RelatedCard[] = [
     </div>
   </section>
 
+  {/* ───────── S9 — SBA WOSB certification strip ───────── */}
+  <section class="gd-section gd-section--cert" aria-labelledby="gd-cert-heading">
+    <div class="container-page gd-section__inner">
+      <div class="gd-cert">
+        <img
+          class="gd-cert__badge"
+          src="/images/certifications/sba-wosb-certified.png"
+          alt="U.S. Small Business Administration — WOSB Certified"
+          width="319"
+          height="400"
+          loading="lazy"
+        />
+        <div class="gd-cert__text">
+          <p class="gd-eyebrow">CERTIFICATION</p>
+          <h2 id="gd-cert-heading" class="gd-cert__title">Women-Owned Small Business (WOSB)</h2>
+          <p class="gd-cert__body">
+            Certified by the U.S. Small Business Administration. Extense is eligible to compete for set-aside contracts under the SBA's Women-Owned Small Business Federal Contract Program.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <CTAModule
     audience="public-sector"
     compact
@@ -871,6 +895,48 @@ const related: RelatedCard[] = [
   .gd-related-card:hover .gd-related-card__arrow,
   .gd-related-card:focus-visible .gd-related-card__arrow {
     transform: translateX(2px);
+  }
+
+  /* ─── SBA WOSB certification strip (mark shown unaltered per SBA rules) ─── */
+  .gd-section--cert {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+  }
+  .gd-cert {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    max-width: 80ch;
+  }
+  .gd-cert__badge {
+    height: 120px;
+    width: auto;
+    flex-shrink: 0;
+  }
+  .gd-cert__title {
+    font-family: var(--font-display);
+    font-size: var(--text-display-md);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-3) 0;
+    text-wrap: balance;
+  }
+  .gd-cert__body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  @media (max-width: 600px) {
+    .gd-cert {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
   }
 </style>
 
