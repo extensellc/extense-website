@@ -153,6 +153,19 @@ const steps: Step[] = [
     text-wrap: pretty;
   }
 
+  /* Desktop: let the subdeck run the full width of the four-step strip below
+     it (two lines edge to edge) instead of stopping at the prose measure. The
+     heading keeps its own line; only the block's width cap is lifted. */
+  @media (min-width: 1024px) {
+    .solutions-problem__heading-block {
+      max-width: none;
+    }
+    .solutions-problem__subdeck {
+      max-width: none;
+      text-wrap: wrap;
+    }
+  }
+
   /* Four-step strip: Assess -> Architect -> Implement -> Optimize.
      Hairline step cards in a row, amber arrows between. Stacks on mobile. */
   .solving-steps {

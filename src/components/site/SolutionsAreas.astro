@@ -115,6 +115,15 @@ const areas: Area[] = [
     text-wrap: pretty;
   }
 
+  /* Desktop: the subdeck is short enough to sit on a single line once the
+     prose-measure cap is lifted. */
+  @media (min-width: 1024px) {
+    .solutions-areas__heading-block,
+    .solutions-areas__subdeck {
+      max-width: none;
+    }
+  }
+
   /* 2x2 card grid (single column on mobile). */
   .solutions-areas__grid {
     list-style: none;
