@@ -1,0 +1,150 @@
+---
+/*
+  CookieConsent — analytics consent bar.
+
+  Hidden by default; components/site/Analytics.astro reveals it only for
+  visitors in the EU / EEA / UK / Switzerland who haven't chosen yet (or who
+  reopen it from "Cookie Preferences" in the footer). Visitors elsewhere
+  never see it.
+
+  Non-modal: a fixed bar along the bottom edge that doesn't block the page.
+  Accept and Decline are the same size and sit side by side, so declining is
+  as easy as accepting.
+*/
+---
+
+<div
+  class="cookie-consent"
+  data-cookie-consent
+  role="region"
+  aria-label="Cookie consent"
+  hidden
+>
+  <div class="cookie-consent__inner container-page">
+    <p class="cookie-consent__text">
+      We use analytics cookies to understand how visitors use this site. They
+      are set only if you accept.
+      <a href="/privacy" class="cookie-consent__link">Privacy Policy</a>
+    </p>
+    <div class="cookie-consent__actions">
+      <button
+        type="button"
+        class="cookie-consent__btn cookie-consent__btn--secondary"
+        data-cookie-decline
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        class="cookie-consent__btn cookie-consent__btn--primary"
+        data-cookie-accept
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookie-consent {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-overlay);
+    background-color: var(--color-surface-elevated);
+    border-top: var(--border-hairline);
+    box-shadow: 0 -6px 24px rgb(0 0 0 / 0.06);
+  }
+
+  /* The author `display` rules below would otherwise defeat [hidden]. */
+  .cookie-consent[hidden] {
+    display: none;
+  }
+
+  .cookie-consent__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .cookie-consent__text {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-text-secondary);
+  }
+
+  .cookie-consent__link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+
+  .cookie-consent__link:hover,
+  .cookie-consent__link:focus-visible {
+    color: var(--color-link-hover);
+  }
+
+  .cookie-consent__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-3);
+  }
+
+  .cookie-consent__btn {
+    min-width: 112px;
+    padding: var(--space-3) var(--space-6);
+    font-family: var(--font-body);
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-primary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .cookie-consent__btn--primary {
+    background-color: var(--color-accent-primary);
+    background-image: linear-gradient(
+      135deg,
+      var(--color-logo-gradient-1) 0%,
+      var(--color-accent-primary) 100%
+    );
+  }
+
+  .cookie-consent__btn--primary:hover {
+    background-image: none;
+    background-color: var(--color-accent-primary-hover);
+  }
+
+  .cookie-consent__btn--secondary {
+    background-color: transparent;
+    border-color: var(--color-text-secondary);
+  }
+
+  .cookie-consent__btn--secondary:hover {
+    background-color: var(--color-surface-band);
+    border-color: var(--color-text-primary);
+  }
+
+  @media (max-width: 767px) {
+    .cookie-consent__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-4);
+    }
+
+    .cookie-consent__btn {
+      flex: 1 1 0;
+    }
+  }
+</style>

@@ -131,6 +131,15 @@ const columns: FooterColumn[] = [
                 )}
               </li>
             ))}
+            {/* Shown only to visitors in the consent region (EU / EEA / UK /
+                Switzerland); components/site/Analytics.astro unhides it. */}
+            {col.heading === "Legal" && (
+              <li data-cookie-preferences hidden>
+                <button type="button" class="footer__link footer__link--button">
+                  Cookie Preferences
+                </button>
+              </li>
+            )}
           </ul>
         </div>
       ))}
@@ -261,6 +270,15 @@ const columns: FooterColumn[] = [
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
+  }
+
+  /* "Cookie Preferences" is a <button> that should read as a footer link. */
+  .footer__link--button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
   }
 
   /* SBA WOSB certification mark — small, centered, unaltered (no recolor/crop

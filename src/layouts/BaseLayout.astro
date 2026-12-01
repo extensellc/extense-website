@@ -17,6 +17,8 @@ import "../styles/global.css";
 
 import TopNav from "../components/nav/TopNav.astro";
 import Footer from "../components/site/Footer.astro";
+import Analytics from "../components/site/Analytics.astro";
+import CookieConsent from "../components/site/CookieConsent.astro";
 
 interface Props {
   title: string;
@@ -126,6 +128,10 @@ const pageJsonLd = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Analytics 4 — region-aware consent loader -->
+    <Analytics />
+
     <meta name="generator" content={Astro.generator} />
 
     <title>{fullTitle}</title>
@@ -201,5 +207,7 @@ const pageJsonLd = [
     </main>
 
     <Footer />
+
+    <CookieConsent />
   </body>
 </html>

@@ -1,0 +1,174 @@
+---
+/*
+  Analytics — Google Analytics 4 loader with region-aware consent.
+  Rendered once, in <head>, by BaseLayout.
+
+  Google tag GTM-KG5D68RW routes to the GA4 property "Extense Website"
+  (G-R92DMWH5H5). The tag script is injected by this loader rather than
+  written as a static <script src>, so that it can be withheld:
+
+    Outside the consent region   tag loads immediately, no banner.
+    EU / EEA / UK / Switzerland  nothing loads and no cookie is set until the
+                                 visitor clicks Accept on the banner
+                                 (components/site/CookieConsent.astro).
+                                 Decline keeps the tag off for good.
+
+  The region comes from /api/region (once per session, cached in
+  sessionStorage). The visitor's choice is kept in localStorage. A
+  "Cookie Preferences" control in the footer reopens the banner for
+  visitors in the consent region.
+
+  window.gtag is always defined, so callers (e.g. the contact form's
+  generate_lead event) never need to check whether the tag has loaded.
+
+  The tag is only fetched in production builds, so local dev sends no hits.
+  Append ?cookie-banner=preview to any URL to see the banner outside the
+  consent region.
+*/
+
+const TAG_ID = "GTM-KG5D68RW";
+const enabled = import.meta.env.PROD;
+---
+
+<script is:inline define:vars={{ TAG_ID, enabled }}>
+  var CONSENT_KEY = "extense-analytics-consent"; // "granted" | "denied"
+  var REGION_KEY = "extense-consent-region";     // "1" required | "0" not
+  var tagLoaded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+
+  function read(kind, key) {
+    try { return window[kind].getItem(key); } catch (e) { return null; }
+  }
+  function write(kind, key, value) {
+    try { window[kind].setItem(key, value); } catch (e) {}
+  }
+  function onReady(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  }
+
+  function loadTag() {
+    if (tagLoaded) return;
+    tagLoaded = true;
+    window.gtag("js", new Date());
+    if (!enabled) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtm.js?id=" + TAG_ID;
+    document.head.appendChild(s);
+  }
+
+  // Consent-region visitors who accepted: analytics only, no ad signals.
+  function grantAndLoad() {
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    loadTag();
+  }
+
+  function clearAnalyticsCookies() {
+    var host = location.hostname;
+    var parts = host.split(".");
+    var domains = [host, "." + host];
+    if (parts.length > 2) domains.push("." + parts.slice(-2).join("."));
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (name.indexOf("_ga") !== 0) return;
+      document.cookie = name + "=; Max-Age=0; path=/";
+      domains.forEach(function (d) {
+        document.cookie = name + "=; Max-Age=0; path=/; domain=" + d;
+      });
+    });
+  }
+
+  function setBanner(visible) {
+    onReady(function () {
+      var el = document.querySelector("[data-cookie-consent]");
+      if (el) el.hidden = !visible;
+    });
+  }
+  function revealPreferences() {
+    onReady(function () {
+      document.querySelectorAll("[data-cookie-preferences]").forEach(function (el) {
+        el.hidden = false;
+      });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest
+      ? e.target.closest("[data-cookie-accept],[data-cookie-decline],[data-cookie-preferences]")
+      : null;
+    if (!t) return;
+
+    if (t.hasAttribute("data-cookie-preferences")) {
+      setBanner(true);
+      return;
+    }
+    if (t.hasAttribute("data-cookie-accept")) {
+      write("localStorage", CONSENT_KEY, "granted");
+      setBanner(false);
+      grantAndLoad();
+      return;
+    }
+    // Decline — also withdraws an earlier Accept.
+    var wasTracking = tagLoaded && enabled;
+    write("localStorage", CONSENT_KEY, "denied");
+    setBanner(false);
+    clearAnalyticsCookies();
+    if (wasTracking) location.reload(); // drop the already-running tag
+  });
+
+  function applyRegion(consentRequired) {
+    if (!consentRequired) {
+      loadTag();
+      return;
+    }
+    revealPreferences();
+    setBanner(true);
+  }
+
+  var decision = read("localStorage", CONSENT_KEY);
+  var preview = /[?&]cookie-banner=preview(&|$)/.test(location.search);
+
+  if (preview) {
+    revealPreferences();
+    if (decision === "granted") grantAndLoad();
+    setBanner(true);
+  } else if (decision === "granted") {
+    revealPreferences();
+    grantAndLoad();
+  } else if (decision === "denied") {
+    revealPreferences();
+  } else {
+    var cached = read("sessionStorage", REGION_KEY);
+    if (cached === "0" || cached === "1") {
+      applyRegion(cached === "1");
+    } else {
+      fetch("/api/region", { headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error("region " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          var required = d.consentRequired !== false;
+          write("sessionStorage", REGION_KEY, required ? "1" : "0");
+          applyRegion(required);
+        })
+        .catch(function () {
+          // Region unknown: ask rather than track.
+          applyRegion(true);
+        });
+    }
+  }
+</script>

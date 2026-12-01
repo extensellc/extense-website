@@ -568,6 +568,12 @@ const FORMSPREE_ENDPOINT =
           // its place. Disable all fields so the submitted state is final.
           submitBtn!.hidden = true;
           successPanel!.hidden = false;
+          // GA4 conversion: one generate_lead per successful submission.
+          // Sends only the audience segment — never any form field values.
+          // No-op when the Google tag is absent (local dev, blocked script).
+          (window as any).gtag?.("event", "generate_lead", {
+            form_audience: audienceInput!.value,
+          });
           form!.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
             "input:not([type='hidden']), textarea, select"
           ).forEach((el) => {
